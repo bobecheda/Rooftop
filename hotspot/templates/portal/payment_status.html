@@ -30,7 +30,14 @@
 <p>The {{ payment.package.name }} package ended on {{ subscription.expires_at|date:"j M Y, H:i" }}.</p>
 <a class="button" href="{% url 'choose_package' %}">Buy another package</a>
 {% else %}
-<h1>Payment received</h1>
+<h1>{% if connection == "online" %}You are online{% else %}Payment received{% endif %}</h1>
+{% if connection == "ready" and router_problem %}
+<p class="error" role="alert">Your payment is safe, but we could not connect you. Wait a moment, then press Go online again.</p>
+{% elif connection == "not_on_hotspot" %}
+<p>Join the hostel Wi-Fi to use this package.</p>
+{% elif connection == "other_device" %}
+<p>This package is being used on another device.</p>
+{% endif %}
 <p>Package: <strong>{{ payment.package.name }}</strong><br>
    Time left: <strong>{{ subscription.expires_at|timeuntil }}</strong><br>
    Ends: <strong>{{ subscription.expires_at|date:"j M Y, H:i" }}</strong></p>
@@ -39,10 +46,18 @@
 <p class="pin">{{ pin }}</p>
 <p>Keep this PIN. Use it with <strong>{{ payment.customer.phone_number }}</strong> to get back online on a new device.</p>
 <p class="hint">M-Pesa code: {{ payment.mpesa_receipt }}. It also works if you lose the PIN.</p>
+{% if connection == "ready" %}
+<p><strong>Write down the PIN or take a screenshot now.</strong> This page may close when you go online.</p>
+<form method="post" action="{% url 'go_online' payment.checkout_request_id %}">
+  {% csrf_token %}
+  <button type="submit">I saved my PIN. Go online</button>
+</form>
+{% endif %}
 {% else %}
 <p>To protect this package, the PIN is shown only in the browser that paid.
    You can use your M-Pesa code instead.</p>
 {% endif %}
+<p><a href="{% url 'choose_package' %}?new=1">Buy another package</a></p>
 {% endif %}
 
 {% else %}

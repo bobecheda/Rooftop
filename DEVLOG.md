@@ -56,3 +56,11 @@
 
 &#x20; find where the speed is lost.
 
+## 22 Dec 2026 - Stage 1: portal, payments and router login
+- Built the database models, captive portal and payment simulator.
+- Connected the portal to the router: paying now puts a real phone online.
+- Turning Wi-Fi off and on reconnects the same device without paying again.
+- Problem found on a real phone: Android closed the sign-in window as soon as
+  the internet worked, before the PIN could be read.
+- Fix: the PIN is shown first, and the student presses "Go online" after saving it.
+- Design change: FR3 said login is automatic after payment. It now needs one tap.
