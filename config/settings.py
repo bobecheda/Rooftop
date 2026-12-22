@@ -96,3 +96,7 @@ STATIC_URL = "static/"
 ROUTER_HOST = os.getenv("ROUTER_HOST", "192.168.88.1")
 ROUTER_USER = os.getenv("ROUTER_USER", "backend")
 ROUTER_PASSWORD = os.getenv("ROUTER_PASSWORD", "")
+
+
+# Payments: the simulator is for testing and demos only (FR20). Off unless .env turns it on.
+PAYMENT_SIMULATOR = os.getenv("PAYMENT_SIMULATOR", "False") == "True"

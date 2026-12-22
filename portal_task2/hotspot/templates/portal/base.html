@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Hostel Wi-Fi{% endblock %}</title>
+  {# CSS stays inside the page: unpaid students cannot load files from the internet. #}
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; color: #1b2a2f; background: #eef4f3; }
+    header { background: #0f3d3e; color: #fff; padding: 16px; text-align: center; font-size: 20px; font-weight: 700; }
+    main { max-width: 440px; margin: 0 auto; padding: 20px 16px 40px; }
+    h1 { font-size: 24px; line-height: 1.25; margin: 4px 0 16px; }
+    fieldset { border: 0; margin: 0 0 20px; padding: 0; }
+    legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+    .package { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-bottom: 10px; padding: 12px 14px; background: #fff; border: 2px solid #c3d3d0; border-radius: 10px; cursor: pointer; }
+    .package:has(input:checked) { border-color: #0f6b5c; background: #e2f1ee; }
+    .package input { width: 20px; height: 20px; margin: 0; accent-color: #0f6b5c; }
+    .package strong { flex: 1; }
+    label.field { display: block; margin-bottom: 6px; font-weight: 600; }
+    input[type=tel] { width: 100%; min-height: 52px; padding: 10px 14px; font-size: 18px; border: 2px solid #6d8683; border-radius: 10px; background: #fff; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #e39b2d; outline-offset: 2px; }
+    button, .button { display: block; width: 100%; min-height: 52px; margin-top: 20px; padding: 12px; border: 0; border-radius: 10px; background: #0f6b5c; color: #fff; font: inherit; font-size: 18px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+    button.secondary { background: #fff; color: #1b2a2f; border: 2px solid #6d8683; }
+    .hint { margin: 6px 0 0; color: #4a6366; font-size: 14px; }
+    .error { margin: 6px 0 10px; color: #a3281b; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>Hostel Wi-Fi</header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

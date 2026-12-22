@@ -1,0 +1,35 @@
+{% extends "portal/base.html" %}
+{% block title %}Choose a package - Hostel Wi-Fi{% endblock %}
+
+{% block content %}
+<h1>Choose a package</h1>
+
+{% if packages %}
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <fieldset>
+    <legend>Packages</legend>
+    {% for error in form.package.errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+    {% for package in packages %}
+    <label class="package">
+      <input type="radio" name="package" value="{{ package.pk }}"
+             {% if form.package.value|stringformat:"s" == package.pk|stringformat:"s" %}checked{% endif %}>
+      <strong>{{ package.name }}</strong>
+      <span>KES {{ package.price_kes }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+
+  <label class="field" for="phone">M-Pesa phone number</label>
+  <input type="tel" id="phone" name="phone_number" autocomplete="tel"
+         value="{{ form.phone_number.value|default_if_none:'' }}" aria-describedby="phone-hint">
+  {% for error in form.phone_number.errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+  <p class="hint" id="phone-hint">For example 0712 345 678. Your package belongs to this number.</p>
+
+  <button type="submit">Pay with M-Pesa</button>
+</form>
+{% else %}
+<p>No packages are available right now. Please ask the caretaker.</p>
+{% endif %}
+{% endblock %}

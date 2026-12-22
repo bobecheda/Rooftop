@@ -1,0 +1,55 @@
+{% extends "portal/base.html" %}
+{% block title %}Payment - Hostel Wi-Fi{% endblock %}
+{# While waiting, the page checks again every 5 seconds without needing JavaScript. #}
+{% block head %}{% if payment.status == "pending" %}<meta http-equiv="refresh" content="5">{% endif %}{% endblock %}
+
+{% block content %}
+{% if payment.status == "pending" %}
+<h1>Check your phone</h1>
+<p>An M-Pesa prompt has been sent to <strong>{{ payment.customer.phone_number }}</strong>.</p>
+<p>Enter your M-Pesa PIN on your phone to pay <strong>KES {{ payment.amount_kes }}</strong>
+   for the <strong>{{ payment.package.name }}</strong> package.</p>
+<p>Waiting for confirmation...</p>
+<form method="post" action="{% url 'cancel_payment' payment.checkout_request_id %}">
+  {% csrf_token %}
+  <button type="submit" class="secondary">Cancel</button>
+</form>
+
+{% if simulator and payment.method == "simulator" %}
+<form method="post" class="simulator" action="{% url 'simulate_payment' payment.checkout_request_id %}">
+  {% csrf_token %}
+  <p><strong>Test mode.</strong> No real prompt was sent and no money moves. Choose what M-Pesa should answer:</p>
+  <button type="submit" name="result" value="success">Payment succeeds</button>
+  <button type="submit" name="result" value="failed" class="secondary">Payment fails</button>
+</form>
+{% endif %}
+
+{% elif payment.status == "success" %}
+{% if expired %}
+<h1>Your package has ended</h1>
+<p>The {{ payment.package.name }} package ended on {{ subscription.expires_at|date:"j M Y, H:i" }}.</p>
+<a class="button" href="{% url 'choose_package' %}">Buy another package</a>
+{% else %}
+<h1>Payment received</h1>
+<p>Package: <strong>{{ payment.package.name }}</strong><br>
+   Time left: <strong>{{ subscription.expires_at|timeuntil }}</strong><br>
+   Ends: <strong>{{ subscription.expires_at|date:"j M Y, H:i" }}</strong></p>
+{% if pin %}
+<p>Your recovery PIN:</p>
+<p class="pin">{{ pin }}</p>
+<p>Keep this PIN. Use it with <strong>{{ payment.customer.phone_number }}</strong> to get back online on a new device.</p>
+<p class="hint">M-Pesa code: {{ payment.mpesa_receipt }}. It also works if you lose the PIN.</p>
+{% else %}
+<p>To protect this package, the PIN is shown only in the browser that paid.
+   You can use your M-Pesa code instead.</p>
+{% endif %}
+{% endif %}
+
+{% else %}
+<h1>Payment not completed</h1>
+{% if payment.status == "cancelled" %}<p>The payment was cancelled.</p>
+{% elif payment.status == "timeout" %}<p>We did not get a confirmation from M-Pesa in time.</p>
+{% else %}<p>M-Pesa could not complete the payment. Check your balance and PIN, then try again.</p>{% endif %}
+<a class="button" href="{% url 'choose_package' %}">Try again</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "portal/base.html" %}
+{% block title %}Payment - Hostel Wi-Fi{% endblock %}
+
+{% block content %}
+{% if payment.status == "pending" %}
+<h1>Check your phone</h1>
+<p>An M-Pesa prompt has been sent to <strong>{{ payment.customer.phone_number }}</strong>.</p>
+<p>Enter your M-Pesa PIN on your phone to pay <strong>KES {{ payment.amount_kes }}</strong>
+   for the <strong>{{ payment.package.name }}</strong> package.</p>
+<p>Waiting for confirmation...</p>
+<form method="post" action="{% url 'cancel_payment' payment.checkout_request_id %}">
+  {% csrf_token %}
+  <button type="submit" class="secondary">Cancel</button>
+</form>
+
+{% elif payment.status == "success" %}
+<h1>Payment received</h1>
+<p>You paid KES {{ payment.amount_kes }} for the {{ payment.package.name }} package.</p>
+
+{% else %}
+<h1>Payment not completed</h1>
+{% if payment.status == "cancelled" %}<p>The payment was cancelled.</p>
+{% elif payment.status == "timeout" %}<p>We did not get a confirmation from M-Pesa in time.</p>
+{% else %}<p>M-Pesa could not complete the payment.</p>{% endif %}
+<a class="button" href="{% url 'choose_package' %}">Try again</a>
+{% endif %}
+{% endblock %}
