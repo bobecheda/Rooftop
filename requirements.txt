@@ -1,5 +1,7 @@
 asgiref==3.14.0
 Django==6.1.4
+django-picklefield==3.4.0
+django-q2==1.11.1
 librouteros==4.2.2
 psycopg==3.3.10
 psycopg-binary==3.3.10

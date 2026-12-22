@@ -89,3 +89,13 @@ def logout_user(username):
     """Disconnect the device using this package. Returns how many were disconnected."""
     with router_api() as api:
         return _remove_active(api, lambda device: device.get("user") == username)
+
+
+def remove_user(username):
+    """End a package on the router: disconnect its device and delete its login."""
+    with router_api() as api:
+        _remove_active(api, lambda device: device.get("user") == username)
+        users = api.path("ip", "hotspot", "user")
+        ids = [user[".id"] for user in users if user.get("name") == username]
+        if ids:
+            users.remove(*ids)

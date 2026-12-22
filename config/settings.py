@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django_q",
     "hotspot",
 ]
 
@@ -102,3 +103,16 @@ HOTSPOT_NETWORK = os.getenv("HOTSPOT_NETWORK", "10.10.10.0/24")  # where student
 
 # Payments: the simulator is for testing and demos only (FR20). Off unless .env turns it on.
 PAYMENT_SIMULATOR = os.getenv("PAYMENT_SIMULATOR", "False") == "True"
+
+
+# Background worker (django-q2). Jobs are kept in PostgreSQL, so no extra server is needed.
+Q_CLUSTER = {
+    "name": "hotspot",
+    "orm": "default",
+    "workers": 1,
+    "timeout": 50,  # stop a stuck job before the next one is due
+    "retry": 120,
+    "max_attempts": 1,  # the job runs again every minute anyway
+    "catch_up": False,  # after a break, run once instead of once per missed minute
+    "save_limit": 100,
+}
